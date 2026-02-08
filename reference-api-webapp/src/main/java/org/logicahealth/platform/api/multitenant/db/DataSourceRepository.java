@@ -57,6 +57,9 @@ public class DataSourceRepository {
     @Value("${hspc.platform.api.fhir.datasource.url}")
     private String jdbcUrl;
 
+    @Value("${hspc.platform.api.fhir.datasource.extras}")
+    private String dbExtras;
+
     @Value("${hspc.platform.api.fhir.datasource.username}")
     private String dbUsername;
 
@@ -103,7 +106,7 @@ public class DataSourceRepository {
     public DataSource getDefaultDataSource() {
         if (defaultDataSource == null) {
             HikariConfig config = new HikariConfig();
-            config.setJdbcUrl(jdbcUrl);
+            config.setJdbcUrl(jdbcUrl + dbExtras);
             config.setUsername(dbUsername);
             config.setPassword(dbPassword);
             config.setMinimumIdle(minimumIdle);
@@ -178,7 +181,7 @@ public class DataSourceRepository {
 
     private HikariConfig hikariConfig(String tenant) {
         HikariConfig config = new HikariConfig();
-        config.setJdbcUrl(jdbcUrl + "/" + schemaPrefix + tenant);
+        config.setJdbcUrl(jdbcUrl + "/" + schemaPrefix + tenant + dbExtras);
         config.setUsername(dbUsername);
         config.setPassword(dbPassword);
         config.setMinimumIdle(minimumIdle);
