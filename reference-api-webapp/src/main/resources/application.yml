@@ -54,7 +54,7 @@ hspc:
       sandbox:
         name: ${SANDBOX_NAME:hspc8}
       sandboxManagerApi:
-        url: http://${SBMA_HOST:localhost}:${SBMA_PORT:12000}
+        url: ${SBMA_HOST:http://localhost:12000}
         transactionPath: /analytics/transaction
         userAuthPath: /user/authorize
         exportImportAuthPath: /user/authorizeExportImport
@@ -65,6 +65,7 @@ hspc:
           #          driverClassName: com.mysql.cj.jdbc.Driver
           host: ${DB_HOST:localhost}
           url: jdbc:mysql://${hspc.platform.api.fhir.datasource.host}:${DB_PORT:3306}
+          extras: ?useSSL=${DB_SSL:true}&allowPublicKeyRetrieval=true
           username: ${DB_USER:root}
           password: ${DB_PASSWORD:password}
           emptySchemaScriptPattern: db/mysql/hspc_%s_schema_empty.sql
@@ -100,11 +101,7 @@ hspc:
           schedulerEnabled:  ${BULK_SCHEDULER_ENABLED:false}
     # these values are used for internal calls to the auth server
     authorization:
-      protocol: http
-      host: ${AUTH_HOST:localhost}
-      port: ${AUTH_PORT:8060}
-      context: ~
-      url: ${hspc.platform.authorization.protocol}://${hspc.platform.authorization.host}:${hspc.platform.authorization.port}${hspc.platform.authorization.context}
+      url: ${AUTH_HOST:http://localhost:8060}
       authorizeUrlPath: /authorize
       tokenUrlPath: /token
       tokenCheckUrlPath: /introspect

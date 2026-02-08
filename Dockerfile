@@ -1,7 +1,14 @@
-FROM openjdk:11.0.7-jdk-slim
-ADD reference-api-webapp/target/hspc-reference-api-webapp-*.jar app.jar
-COPY pom.xml /
-RUN apt-get update -y && apt-get dist-upgrade -y
-RUN apt-get install -y default-mysql-client
+FROM eclipse-temurin:11-jre-jammy
+
+WORKDIR /app
+
+RUN apt-get update \
+ && apt-get install -y --no-install-recommends default-mysql-client \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY reference-api-webapp/target/hspc-reference-api-webapp-*.jar app.jar
+
 ENV JAVA_OPTS="-Xmx1536m -Djava.security.egd=file:/dev/./urandom"
-ENTRYPOINT [ "sh", "-c", "java $JAVA_OPTS -jar app.jar" ]
+
+ENTRYPOINT ["sh","-c","java $JAVA_OPTS -jar app.jar"]
+
